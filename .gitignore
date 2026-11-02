@@ -1,0 +1,41 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Importante: NO ignorar terraform.lock
+!.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Models generated locally
+models_ready_for_upload/
+*.pt
+
+# Benchmark datasets
+benchmark/datasets/*
+!benchmark/datasets/README.md
+
+# Benchmark outputs
+benchmark/results/*
+!benchmark/results/.gitkeep
+
+# Evidence
+evidence_output/
+
+# OS
+.DS_Store
+Thumbs.db

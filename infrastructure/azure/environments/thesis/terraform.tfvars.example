@@ -1,0 +1,26 @@
+subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+project_name = "yolotesis"
+
+location = "westus3"
+
+cloud        = "azure"
+architecture = "iaas_gpu"
+runtime      = "fastapi"
+
+model      = "yolo11n"
+image_size = 640
+
+batching    = false
+batch_size  = 1
+max_wait_ms = 10
+
+min_replicas  = 1
+max_replicas  = 3
+
+autoscaling_enabled = true
+target_concurrency  = 10
+
+image_tag = "dev"
+
+ssh_public_key = "ssh-ed25519 AAAA..."
