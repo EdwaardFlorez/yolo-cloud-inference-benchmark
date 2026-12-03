@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-11-18T12:49:30.043210+00:00",
+  "source_weights": "C:\\Users\\edwar\\OneDrive\\Documentos\\tesis\\ENTREGA\\yolo-cloud-inference-benchmark\\src\\inference-api\\yolo11n.pt",
+  "source_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "onnx_path": "C:\\Users\\edwar\\OneDrive\\Documentos\\tesis\\ENTREGA\\yolo-cloud-inference-benchmark\\src\\triton\\artifacts\\yolo11n.onnx",
+  "onnx_sha256": "da45b3eb169b47df12e7302a66869b5c5f3a8fb5e152ca17319bc999e1ae6942",
+  "export": {
+    "format": "onnx",
+    "image_size": 640,
+    "max_batch_size": 8,
+    "dynamic": true,
+    "simplify": true,
+    "opset": 18,
+    "device": "cpu",
+    "nms": null
+  },
+  "input": {
+    "name": "images",
+    "dtype": "FLOAT",
+    "shape": [
+      "batch",
+      3,
+      "height",
+      "width"
+    ]
+  },
+  "output": {
+    "name": "output0",
+    "dtype": "FLOAT",
+    "shape": [
+      "batch",
+      84,
+      "anchors"
+    ]
+  },
+  "versions": {
+    "python": "3.11.3",
+    "ultralytics": "8.4.211",
+    "torch": "2.15.0+cpu",
+    "onnx": "1.23.2"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-11-29T22:06:49.780099+00:00",
+  "profile": "dynamic",
+  "device": "cpu",
+  "image_size": 640,
+  "max_batch_size": 8,
+  "preferred_batch_sizes": [
+    4,
+    8
+  ],
+  "max_queue_delay_us": 10000,
+  "confidence": 0.25,
+  "iou": 0.5,
+  "max_detections": 300,
+  "onnx": {
+    "source": "C:\\Users\\edwar\\OneDrive\\Documentos\\tesis\\ENTREGA\\yolo-cloud-inference-benchmark\\src\\triton\\artifacts\\yolo11n.onnx",
+    "sha256": "da45b3eb169b47df12e7302a66869b5c5f3a8fb5e152ca17319bc999e1ae6942",
+    "input": {
+      "name": "images",
+      "dtype": "FLOAT",
+      "shape": [
+        "batch",
+        3,
+        "height",
+        "width"
+      ]
+    },
+    "output": {
+      "name": "output0",
+      "dtype": "FLOAT",
+      "shape": [
+        "batch",
+        84,
+        "anchors"
+      ]
+    }
+  },
+  "models": {
+    "preprocessing": "preprocessing",
+    "inference": "yolov11_batch",
+    "postprocessing": "postprocessing",
+    "ensemble": "ensemble_model"
+  }
+}

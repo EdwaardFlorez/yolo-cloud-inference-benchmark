@@ -39,3 +39,5 @@ evidence_output/
 # OS
 .DS_Store
 Thumbs.db
+# Generated project snapshot
+PROJECT_SNAPSHOT.md

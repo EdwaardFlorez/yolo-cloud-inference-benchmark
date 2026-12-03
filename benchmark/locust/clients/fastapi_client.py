@@ -1,82 +1,109 @@
-import time
-
-import requests
+from locust.clients import HttpSession
 
 
 class FastApiClient:
-
     def __init__(
         self,
-        target_url: str
+        http_client: HttpSession,
+        expect_annotated_image: bool = False,
     ):
-
-        self.target_url = (
-            target_url.rstrip("/")
+        self.http_client = http_client
+        self.expect_annotated_image = (
+            expect_annotated_image
         )
-
-        self.session = (
-            requests.Session()
-        )
-
-        adapter = (
-            requests.adapters.HTTPAdapter(
-                pool_connections=100,
-                pool_maxsize=100
-            )
-        )
-
-        self.session.mount(
-            "http://",
-            adapter
-        )
-
-        self.session.mount(
-            "https://",
-            adapter
-        )
-
 
     def infer(
         self,
-        image_bytes: bytes
-    ):
+        filename: str,
+        image_bytes: bytes,
+        content_type: str,
+    ) -> None:
 
-        started = (
-            time.perf_counter()
-        )
+        with self.http_client.post(
+            "/predict",
+            files={
+                "file": (
+                    filename,
+                    image_bytes,
+                    content_type,
+                )
+            },
+            name="/predict",
+            catch_response=True,
+        ) as response:
 
-        response = (
-            self.session.post(
+            if response.status_code != 200:
+                response.failure(
+                    f"HTTP {response.status_code}: "
+                    f"{response.text[:200]}"
+                )
+                return
 
-                f"{self.target_url}/predict",
+            try:
+                body = response.json()
+            except ValueError:
+                response.failure(
+                    "La respuesta no contiene JSON valido."
+                )
+                return
 
-                files={
-                    "file": (
-                        "frame.jpg",
-                        image_bytes,
-                        "image/jpeg"
-                    )
-                }
+            required_fields = {
+                "request_id",
+                "inference_time_ms",
+                "total_time_ms",
+                "objects_detected",
+                "count",
+                "annotated_image_base64",
+            }
+
+            missing_fields = (
+                required_fields
+                - body.keys()
             )
-        )
 
-        elapsed_ms = (
-            time.perf_counter()
-            - started
-        ) * 1000
+            if missing_fields:
+                response.failure(
+                    "Campos faltantes: "
+                    + ", ".join(
+                        sorted(missing_fields)
+                    )
+                )
+                return
 
-        return {
-            "status_code": (
-                response.status_code
-            ),
+            if not body["request_id"]:
+                response.failure(
+                    "request_id vacio."
+                )
+                return
 
-            "response_time_ms": (
-                elapsed_ms
-            ),
+            if body["inference_time_ms"] < 0:
+                response.failure(
+                    "inference_time_ms invalido."
+                )
+                return
 
-            "response_length": len(
-                response.content
-            ),
+            if body["total_time_ms"] <= 0:
+                response.failure(
+                    "total_time_ms invalido."
+                )
+                return
 
-            "body": response,
-        }
+            if body["count"] < 0:
+                response.failure(
+                    "count invalido."
+                )
+                return
+
+            if (
+                not self.expect_annotated_image
+                and
+                body["annotated_image_base64"]
+                is not None
+            ):
+                response.failure(
+                    "La API devolvio imagen anotada "
+                    "durante un benchmark."
+                )
+                return
+
+            response.success()

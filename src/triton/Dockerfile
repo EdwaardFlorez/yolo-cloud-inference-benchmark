@@ -20,8 +20,4 @@ EXPOSE 8000
 EXPOSE 8001
 EXPOSE 8002
 
-CMD [
-    "tritonserver",
-    "--model-repository=/models/model_repository",
-    "--strict-model-config=false"
-]
+CMD ["tritonserver", "--model-repository=/models/model_repository", "--disable-auto-complete-config", "--strict-readiness=true", "--exit-on-error=true"]

@@ -135,7 +135,11 @@ class BatchInferenceManager:
                     break
 
             try:
-
+                
+                logger.info(
+                    "Procesando batch. size=%s",
+                    len(images),
+                )
                 results = (
                     await self.model.predict_batch(
                         images

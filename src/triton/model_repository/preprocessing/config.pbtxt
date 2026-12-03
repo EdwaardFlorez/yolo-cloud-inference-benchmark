@@ -1,0 +1,32 @@
+name: "preprocessing"
+
+backend: "python"
+
+max_batch_size: 8
+
+input [
+  {
+    name: "image_jpeg"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+output [
+  {
+    name: "images"
+    data_type: TYPE_FP32
+    dims: [
+      3,
+      640,
+      640
+    ]
+  }
+]
+
+instance_group [
+  {
+    count: 1
+    kind: KIND_CPU
+  }
+]
